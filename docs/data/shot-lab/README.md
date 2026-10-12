@@ -1,7 +1,7 @@
 # Shot lab: which shots can carry synced dialogue (2026-10-03)
 
 > Archived copy. The `evidence/` rows this page cites are in `../sync-calibration/` (floor, controls,
-> warm-wide-min0); the other evidence notes, `pi-review.md` and the lab prompts were not published.
+> warm-wide-min0); the other evidence notes, `pi-review.md` and the lab prompts are not included.
 
 ## The question (2026-10-03)
 Are the dialogue rules (one speaker, a medium close-up, the face at least 10% of the frame, nothing at the mouth,
@@ -9,7 +9,7 @@ Are the dialogue rules (one speaker, a medium close-up, the face at least 10% of
 more kinds of shots without losing sync?
 
 ## What the evidence said before any new render
-1. **What the human saw was mostly the stitch drift.** Every film before 2026-10-03 played its voice ~90 ms earlier
+1. **What viewers saw was mostly the stitch drift.** Every film before 2026-10-03 played its voice ~90 ms earlier
    after every cut; liminal-clowns' raw dialogue clips read 10/10 in sync on meter v2
    (`docs/data/films/liminal-clowns-v2.jsonl`).
 2. **The rules came mostly from one commit** (91607e8, 2026-09-27 01:45) built on the old uncalibrated meter, a

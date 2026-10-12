@@ -147,7 +147,7 @@ separate 103-token block after the picture. With `use_audio_in_video=True` the p
 voice is dropped). mlx-vlm's `get_rope_index` for this model is the Qwen2-VL one: audio tokens get sequential text
 positions and video frames grid indices, not seconds (no TMRoPE time). So picture and voice share no clock, and at
 2 fps no single syllable is seen. It cannot tell a +200 ms shift from sync by construction; it gets no sync vote in
-this port. It may still rate delivery from the voice (§6b of the brief); that smoke test (RAVDESS neutral vs strong)
+this port. It may still rate delivery from the voice; that smoke test (RAVDESS neutral vs strong)
 runs after the film, when the GPU is free. A sync-capable local judge needs a TMRoPE implementation and frames at
 >= 12 fps on a mouth crop.
 

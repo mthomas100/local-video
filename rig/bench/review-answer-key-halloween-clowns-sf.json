@@ -1,5 +1,5 @@
 {
-  "about": "Claude Code's shot-by-shot judgment of halloween-clowns-sf (2026-09-25), made independently of the director from six frames per clip, as labels for benchmarking the director's review without rendering. should_redo = the shot misses a key element of the brief or its own line badly enough that a retake is worth its render time. The human's eye is the final judge; these are one reviewer's labels.",
+  "about": "Claude Code's shot-by-shot judgment of halloween-clowns-sf (2026-09-25), made independently of the director from six frames per clip, as labels for benchmarking the director's review without rendering. should_redo = the shot misses a key element of the brief or its own line badly enough that a retake is worth its render time. A person's eye is the final judge; these are one reviewer's labels.",
   "film_dir": "~/Videos/vidgen/halloween-clowns-sf",
   "project": "stories/projects/17-halloween-clowns-sf.txt (final lines; the first takes of shots 2 and 12 were made from the lines in git before commit 'local-video: redo: halloween-clowns-sf scenes 2 (pumpkin) and 12 (mask)')",
   "items": [

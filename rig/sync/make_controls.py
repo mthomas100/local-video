@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_controls.py — planted-truth controls for any lip-sync meter (2026-09-27). CPU only (ffmpeg + numpy).
 
-Why: on 2026-09-27 the human watched liminal-clowns and saw many dialogue shots out of sync, while
+Why: on 2026-09-27 watching liminal-clowns showed many dialogue shots out of sync, while
 rig/audit/lipsync.py had passed 9 of 10. That meter had only ever been checked against itself. A meter is trusted
 only after it (1) recovers offsets we planted ourselves, within one frame, and (2) rejects a clip whose audio belongs
 to another clip. This script makes those controls from real rig footage; the truth is in manifest.json.

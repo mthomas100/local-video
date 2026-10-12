@@ -4,7 +4,7 @@
 not yet measured on this rig.** Iteration 5 tests it (`docs/dialogue-sync.md`). Where a rule here
 is marked *to test*, treat it as the default until a measurement says otherwise, and record what you saw.
 
-Why this exists: on 2026-09-27 the human said the liminal-clowns dialogue flat or awkward.
+Why this exists: on 2026-09-27 the liminal-clowns dialogue came across flat or awkward.
 Every one of its ten lines had one soft voice word ("in a low voice", "in a quiet voice", "in a small voice", "in a
 tired voice") and no other direction. Beyond "faces the camera" there was no face or body cue, no pause, and no change
 inside the line. The look bible added "uncanny stillness" to every shot. The lines stated the plot ("Every room is the

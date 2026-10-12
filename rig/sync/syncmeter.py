@@ -25,7 +25,7 @@ instruments and returns UNMEASURABLE, never a pass, when it cannot see the speak
   syncmeter.py <clip.mp4> [--line "the asked words"] [--json out.json] [--overlay dir]   one JSON line per clip
   syncmeter.py --verdict <clip.mp4> ...        also print the one-line gate verdict (§4.4)
 
-Sign convention of offset_ms (the handoff's): POSITIVE = AUDIO EARLY (the voice comes before the mouth), negative =
+Sign convention of offset_ms: POSITIVE = AUDIO EARLY (the voice comes before the mouth), negative =
 audio late. rig/sync/make_controls.py plants the opposite sign (planted +200 = audio delayed = offset -200 here).
 Thresholds live in THRESH and are set by the calibration in rig/sync/CALIBRATION.md; METER_VERSION changes with them.
 """

@@ -158,8 +158,8 @@ line. Do not spend an hour on one shot; note it in the report and move on.
 
 ## 7. Log and report
 
-`bin/catalog` runs after every film. Add one logline to `stories/projects/IDEAS.md`
-marked made, commit. Report: the final path and length; one line per scene saying what
+`bin/catalog` runs after every film. Optionally add one logline, marked made, to a local
+ideas list (`stories/projects/IDEAS.md`, git-ignored), and commit the project file. Report: the final path and length; one line per scene saying what
 it shows; which scenes were redone and why; what the user should look at (text on
 screen, an actor's age, a mask); and the timing measured, so the next estimate is better.
 Open Finder on the folder if the user asked to see it: `open ~/Videos/vidgen/<NAME>`.

@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 .venv/
 *.safetensors
+# Local working files the skills write (an ideas list, screenplay notes); kept out of the repo.
+stories/projects/IDEAS.md
+stories/screenplays/*-notes.md

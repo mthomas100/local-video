@@ -2,7 +2,7 @@
 """transcribe.py <clip.mp4>... — what each clip's audio says, as JSON {path: text} (2026-09-24).
 
 Runs under mlx-audio's venv (~/repos/mlx-audio/.venv/bin/python; rig/precheck.py --transcribe calls
-it) with Parakeet TDT 0.6B v3, the model the pi `dictate` skill uses: English plus 24 European
+it) with Parakeet TDT 0.6B v3: English plus 24 European
 languages, auto-detected, about 2.6 GB of GPU memory. Why: nothing checked a film's audio before, and
 nobody had verified that non-English dialogue comes out as that language (the
 2026-09-24 post-mortem). It uses the GPU, so the film-rig tools call it

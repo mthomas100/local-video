@@ -7,7 +7,7 @@
 # Why: the rig is this repo plus things that must live elsewhere (the skill folders Claude Code and pi scan,
 # pi's extension and agent folders, ~/.local/bin). Until 2026-09-27 setup.sh linked only 2 of the 7 skills and the
 # rest were hand-made links, so a fresh setup silently lost them. Every such path now points INTO this repo, and
-# this manifest is the single list of them. See APPARATUS.md for the whole map.
+# this manifest is the single list of them.
 set -u
 here=${0:a:h:h}
 # external path <TAB> path in this repo
@@ -21,7 +21,7 @@ for s in vidgen film studio look-dev cast scene-breakdown movie-prompt screenpla
 done
 # sibling repos and installs the rig depends on: name <TAB> path <TAB> expected pin <TAB> how it is versioned
 LTX_PIN=7296f236acf12cbf7f7653e3d0acdd4174d7be1e
-DS4_SHA256_PREFIX=6e8131a8b07c76ed   # ds4-server built from branch imgcache 58ab94e (kept installed by the human, 2026-09-26)
+DS4_SHA256_PREFIX=6e8131a8b07c76ed   # ds4-server built from branch imgcache 58ab94e (the build the rig was measured with, 2026-09-26)
 
 bad=0; warn=0
 ok()   { print -r -- "ok    $*"; }
@@ -45,7 +45,7 @@ check)
   [ "$h" = "$LTX_PIN" ] && ok "ltx-2-mlx at the pinned $LTX_PIN[1,8]" || note "ltx-2-mlx at ${h:-missing}, pinned $LTX_PIN[1,8]: re-measure render times after an upstream update, then move the pin"
   d=$(shasum -a 256 ~/repos/ds4/ds4-server 2>/dev/null | cut -c1-16)
   [ "$d" = "$DS4_SHA256_PREFIX" ] && ok "ds4-server is the imgcache build (revert: cp -p ~/repos/ds4/ds4-server.pre-imgcache ~/repos/ds4/ds4-server)" || note "ds4-server sha $d is not the pinned imgcache build (upstream rebuild or revert?)"
-  git -C ~/repos/local-rig rev-parse >/dev/null 2>&1 && ok "local-rig (llama-swap config, pi catalog generator) is a git repo" || fail "~/repos/local-rig missing"
+  git -C ~/repos/local-rig rev-parse >/dev/null 2>&1 && ok "local-rig (llama-swap launchd job, GPU hold) is a git repo" || fail "~/repos/local-rig missing"
   # the Mac's GPU hold (2026-10-04, ~/repos/local-rig/docs/hold.md): renders take it; without a gate they fall back to unload-and-settle
   if command -v hold >/dev/null; then hold status >/dev/null 2>&1 && ok "hold gate answers on :8090 ($(hold status 2>/dev/null | head -1 | cut -c1-70))" || note "hold is installed but no gate answers on :8090: renders fall back to unload-and-settle (local-rig docs/hold.md)"
   else note "hold not on PATH: renders fall back to unload-and-settle (local-rig docs/hold.md)"; fi

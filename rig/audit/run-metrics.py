@@ -5,7 +5,7 @@ Reads one pi session file (default: the newest session of ~/repos/local-video) a
 the llama-swap proxy log (~/.ds4/llama-swap.log) for request durations. Prints: span, requests, output
 and thinking volume, compactions with the size each restart re-read, full re-reads (requests with no
 cache hit) with their durations, output-cap stops, failed or blocked tool calls, and every render result.
-Compare the output with the baseline table in the iteration-3 plan (not published). Read-only; safe during a render."""
+Compare the output between runs. Read-only; safe during a render."""
 import json, os, re, sys, glob
 from datetime import datetime, timezone, timedelta
 

@@ -6,7 +6,7 @@ description: Generate video (with synchronized audio) from a text prompt or a st
 # vidgen — local text/image-to-video on this Mac
 
 Everything runs through one command, `vidgen` (on PATH; source in
-`~/repos/local-video/bin/vidgen`, handoff doc in `~/repos/local-video/README.md`).
+`~/repos/local-video/bin/vidgen`, docs in `~/repos/local-video/README.md`).
 It drives the LTX-2.5 int8 pack in `~/models` with the pure-MLX engine in
 `~/repos/ltx-2-mlx`. Nothing leaves the machine.
 

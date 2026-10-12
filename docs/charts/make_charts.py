@@ -181,7 +181,7 @@ def films():
     b.set_xlim(0, 2900)
     b.set(xlabel="voice ahead of the lips at film end (ms)", title="Drift as Apple players play it")
     b.grid(axis="y", visible=False)
-    caption(fig, "Data: docs/data/films/summary.csv, transcribed from the per-film KPI files beside it. Before "
+    caption(fig, "Data: docs/data/films/summary.csv (per-film KPI counts; gate rows and reports beside it). Before "
                  "2026-10-03 the stitch left a ~90 ms audio gap at every cut (docs/data/sync-drift/README.md); "
                  "the iteration-9 film is counted but not shown.")
     fig.tight_layout(rect=(0, 0.08, 1, 1))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """char-keyframe.py — the iteration-3 render experiments for identity and landmarks, in 9:16 portrait (2026-09-26).
 
-the iteration-3 plan (not published). Every render goes through bin/vidgen (sidecar JSON per clip) one at a time,
+Every render goes through bin/vidgen (sidecar JSON per clip) one at a time,
 into ~/Videos/vidgen/rig-tests/iter3-0926/<step>/. A clip whose .json sidecar exists is skipped, so a step can be
 rerun to resume. Each GPU job first checks that nothing else holds the GPU (no LTX render, no image model, no ds4 or
 llama server, llama-swap empty).

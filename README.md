@@ -123,7 +123,7 @@ flowchart LR
 
 More detail: [docs/architecture.md](docs/architecture.md) (pipeline, a render as a sequence diagram, models and
 memory) and [docs/dialogue-sync.md](docs/dialogue-sync.md) (the meter, the gate, the drift bug, the shot lab).
-[APPARATUS.md](APPARATUS.md) is the file-by-file map.
+[rig/README.md](rig/README.md) covers the director loop in detail.
 
 ## Results
 
@@ -156,7 +156,7 @@ Every film before 2026-10-03 drifted. The per-shot meter said "Warm" was 13/13 i
 ahead of the lips by the end. The old stitch left a ~90 ms audio gap at every cut, Apple players skip those gaps,
 and any per-shot measurement re-anchors at each cut, so it couldn't see the drift. Since the fix every film measures
 0 ms. The iteration-9 film is the worst result since the gate landed (4 of 8 lines on the first take, 2 accepted as
-exceptions). It is counted here, but its footage is not published.
+exceptions). It is counted here so the worst result is not dropped.
 
 ### Render time
 
@@ -267,11 +267,11 @@ stories/       story.sh (render, gate, stitch), redo.sh, keep-take.sh, run-queue
 skills/        studio, film, screenplay, scene-breakdown, movie-prompt, look-dev, cast, vidgen (Claude Code and pi)
 rig/           film-rig.ts (the pi extension), film-director.md (its prompt), precheck.py, sync/ (meter, gate, drift),
                bench/ (review and screenplay benches), tests/, audit/ (read-only run monitors), keyframe/, voice/
-docs/          architecture, dialogue sync, iterations, data/ (the measured rows), charts/, media/
+docs/          architecture, dialogue sync, data/ (the measured rows), charts/, media/
 ```
 
-`CLAUDE.md` is the working brief for Claude Code sessions on this repo, left in to show the agent-driven workflow:
-the local model directs, Claude improves the harness and judges with numbers.
+The rig is built to be driven by agents: the local model directs the films, and Claude Code improves the harness and
+judges the results with numbers.
 
 ## Credits and licences
 

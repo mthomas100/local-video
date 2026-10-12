@@ -40,7 +40,8 @@ PACKS = {"2.5": MODELS / "ltx-2.5-mlx-q8", "2.3": MODELS / "ltx-2.3-mlx-q8"}
 OUT_DIR = Path(os.environ.get("VIDGEN_OUT", HOME / "Videos" / "vidgen"))
 LOG_DIR = HOME / "repos" / "local-video" / "logs"
 RUNS_TSV = LOG_DIR / "runs.tsv"
-DICTATE = HOME / ".pi" / "agent" / "skills" / "dictate" / "scripts" / "dictate"
+# --voice: any speech-to-text command that takes `transcribe <file.wav>` and prints the words (a local Parakeet script).
+DICTATE = Path(os.environ.get("VIDGEN_STT", HOME / ".pi" / "agent" / "skills" / "dictate" / "scripts" / "dictate"))
 FPS = 24  # LTX was trained at 24; the engine warns that other rates drift out of distribution.
 
 # Width x height presets. The engine rounds each axis DOWN to a multiple of 64
@@ -85,10 +86,10 @@ def slug(text: str, n: int = 40) -> str:
 
 
 def record_voice(max_seconds: int) -> str:
-    """Record the mic with ffmpeg until Enter (or max_seconds), transcribe with the
-    same parakeet model pi's dictate skill uses, and return the words."""
+    """Record the mic with ffmpeg until Enter (or max_seconds), transcribe with a local
+    speech-to-text command (Parakeet), and return the words."""
     if not DICTATE.exists():
-        die("voice needs the pi dictate skill at ~/.pi/agent/skills/dictate")
+        die(f"voice needs a speech-to-text command at {DICTATE} (set VIDGEN_STT; it is called as `<cmd> transcribe <file.wav>`)")
     wav = Path("/tmp") / f"vidgen-voice-{os.getpid()}.wav"
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "avfoundation",
            "-i", ":0", "-t", str(max_seconds), "-ac", "1", "-ar", "16000", str(wav)]

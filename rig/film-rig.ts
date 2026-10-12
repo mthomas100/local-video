@@ -2,7 +2,7 @@
 //
 // Three tools for a LOCAL model orchestrating LTX-2.5 renders on this one Mac, where the model and
 // the renderer cannot share the GPU (an LLM prompted beside a render slows it 9x and never answers;
-// two renders at once swap 27 GB; the overnight-run notes (not published)):
+// two renders at once swap 27 GB; measured 2026-09-22/23):
 //
 //   render_and_wait <project> [until_scene] [sheet]  preflight, unload the LLM (alternation mode),
 //       wait for memory to settle, launch stories/run-queue.sh DETACHED, block the whole turn until
@@ -26,7 +26,7 @@
 // every turn, the choice is persisted in the session (survives -c), and a brief given with the command
 // is sent as the first message. No model switching: a warning if the model cannot see images.
 // Lifecycle follows the active model's provider: "local" = llama-swap (GET /unload, reload on demand);
-// "ds4"/"qwen" = an engine the human started with `model <target>` (ds4-serve), which the render tool
+// "ds4"/"qwen" = an engine started outside llama-swap with a `model <target>` launcher, which the render tool
 // stops with `model stop` before a render and restarts with `model <target>` after, so the next reply works.
 //
 // Installed by symlink: ~/.pi/agent/extensions/film-rig.ts -> ~/repos/local-video/rig/film-rig.ts
@@ -61,7 +61,7 @@ let activeModel: ActiveModel | undefined;  // from session_start and model_selec
 let restartAfterRender: { target: string } | null = null; // set when a ds4-serve engine was stopped for a render
 
 // "swap": the model is served by llama-swap (provider "local"); unload = GET /unload, reload on demand.
-// "ds4-serve": the human started it with `model <target>`; unload = `model stop`, reload = `model <target>`.
+// "ds4-serve": started with a `model <target>` launcher; unload = `model stop`, reload = `model <target>`.
 function lifecycle(): "swap" | "ds4-serve" {
   const pr = activeModel?.provider ?? "local";
   return pr === "ds4" || pr === "qwen" ? "ds4-serve" : "swap";
@@ -83,7 +83,7 @@ function directorPrompt(): string {
   }
 }
 
-// `model status --porcelain` from the human's control panel (key=value lines); target= is the loaded model.
+// `model status --porcelain` from that launcher (key=value lines); target= is the loaded model.
 async function ds4ServeStatus(): Promise<Record<string, string>> {
   const r = await run(path.join(DS4_DIR, "model"), ["status", "--porcelain"], { cwd: DS4_DIR, timeoutMs: 20_000 });
   const out: Record<string, string> = {};
@@ -185,8 +185,8 @@ async function unloadAndSettle(onUpdate: (s: string) => void, signal?: AbortSign
   const lc = lifecycle();
   if (mode() === "alternate") {
     if (lc === "ds4-serve") {
-      // The human's `model <target>` engine: stop it through their control panel (SIGTERM + wait inside
-      // ds4-serve, never -9) and remember the target so the render tool can bring it back afterwards.
+      // A `model <target>` engine: stop it through its launcher (SIGTERM + wait inside
+      // the launcher, never -9) and remember the target so the render tool can bring it back afterwards.
       const st = await ds4ServeStatus();
       const target = st.target || "";
       onUpdate(`stopping the ds4-serve engine ${target || "(unknown target)"} with \`model stop\``);
@@ -219,7 +219,7 @@ async function unloadAndSettle(onUpdate: (s: string) => void, signal?: AbortSign
   return { ok: false, seconds: Math.round((Date.now() - t0) / 1000), wired_gb: wired, running: await swapRunning(), lifecycle: lc, hint };
 }
 
-// After a render in ds4-serve lifecycle: bring the human's engine back so the very next reply works.
+// After a render in ds4-serve lifecycle: bring the launcher's engine back so the very next reply works.
 async function restartEngineIfNeeded(onUpdate: (s: string) => void): Promise<string> {
   const r = restartAfterRender; restartAfterRender = null;
   if (!r) return "";
@@ -386,7 +386,7 @@ async function sheetAndPrecheck(name: string, scenes: number[], portrait: boolea
   for (let i = 0; i < scenes.length; i += per) groups.push(scenes.slice(i, i + per));
   const sheets: string[] = [];
   for (const g of groups) {
-    // The contact sheet is for the human (`open` it); the model gets one image per clip (below).
+    // The contact sheet is for a person watching (`open` it); the model gets one image per clip (below).
     const p = path.join(dir, `sheet-${g.join("-")}.png`);
     const newest = Math.max(...g.map((n) => { try { return fs.statSync(path.join(dir, `scene-${n}.mp4`)).mtimeMs; } catch { return Infinity; } }));
     if (!(fs.existsSync(p) && fs.statSync(p).mtimeMs > newest)) {
@@ -580,7 +580,7 @@ const BLOCKED_BASH = /\b(vidgen|story\.sh|run-queue\.sh|redo\.sh|ltx-2-mlx|ds4-s
 // Paths into the film output folder (~/Videos/vidgen/...) are blanked before matching, so `ls`, `open`,
 // `ffprobe` and `afplay` on a film work; only the command words start renders. On 2026-09-24 the bare
 // `vidgen` match blocked five such calls, including `open` of the look-test sheet and the finish sound
-// the human asked for, and the compaction summary carried "open is blocked" forward as a lesson.
+// that was asked for, and the compaction summary carried "open is blocked" forward as a lesson.
 const FILM_PATH = /["']?[~\w./$-]*Videos\/vidgen\b[\w./-]*["']?/g;
 // [s]tory.sh, "vid"gen and v\idgen are the same words to the shell, so glob brackets, quotes and backslashes go before
 // the match (2026-10-04: after `grep ... stories/story.sh` was blocked, the qwen38 director ran it as stories/[s]tory.sh).
@@ -590,7 +590,7 @@ export function bashBlocked(cmd: string): boolean {
 // The list above is the director's (2026-10-04: before, film-rig blocked `kill`, `nohup`, `launchctl` and vidgen in
 // EVERY pi session, film or not). Every session, director or not, keeps this narrower rule: an agent never runs,
 // kills or restarts a model server or the hold gate, and never starts or ends a GPU hold by hand. A ds4-server,
-// llama-server or ds4-serve started by hand loads a model outside llama-swap, past the hold (the user's rule:
+// llama-server or ds4-serve started by hand loads a model outside llama-swap, past the hold (the rule:
 // nothing forces the LLM back on while it is held on purpose); a SIGKILL on one leaks its wired Metal memory until
 // reboot; `hold off` would end someone's deliberate hold, and `hold on` from an agent holds its own model off with
 // nobody to release it. GPU jobs go through `hold run -- <cmd>`. Reading their logs and files stays allowed.

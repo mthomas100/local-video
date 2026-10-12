@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """ds4-row-smoke.py — one llama-swap model row, served by a given ds4-server binary, answers? (2026-09-26)
 
-Reads the row's exact command from ~/repos/local-rig/config/llama-swap.yaml, swaps in --binary and --chdir, a
+Reads the row's exact command from the llama-swap config ($LLAMA_SWAP_CONFIG), swaps in --binary and --chdir, a
 spare port and a fresh KV dir, starts it standalone, sends one text request (and one image request if the row
 has --vision), prints the answers, timings and ds4's cache lines, and stops it gracefully (SIGTERM, never -9).
 llama-swap must have nothing loaded: one model at a time.
 
-  ds4-row-smoke.py vision --binary ~/repos/ds4-imgcache/ds4-server --chdir ~/repos/ds4-imgcache --kv-dir DIR
+  ds4-row-smoke.py vision --binary /path/to/ds4/ds4-server --chdir /path/to/ds4 --kv-dir DIR
 """
 from __future__ import annotations
 
 import argparse
 import base64
 import json
+import os
 import re
 import shlex
 import signal
@@ -22,7 +23,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-CONFIG = Path.home() / "repos/local-rig/config/llama-swap.yaml"
+CONFIG = Path(os.environ.get("LLAMA_SWAP_CONFIG", Path.home() / "repos/local-rig/config/llama-swap.yaml"))
 
 
 def row_cmd(row: str) -> list[str]:

@@ -27,7 +27,7 @@ for repo in dgrauet/ltx-2.5-mlx-q8 dgrauet/ltx-2.3-mlx-q8; do
   fi
 done
 
-say "4/5 command, skills, pi extension and agent (every link is in bin/apparatus; see APPARATUS.md)"
+say "4/5 command, skills, pi extension and agent (every link is in bin/apparatus)"
 $here/bin/apparatus link | sed 's/^/    /'
 [ -x ~/repos/imagegen/.venv/bin/mflux-generate-qwen-2.1 ] || say "    image models for [still]/[ref]: run rig/keyframe/setup-imagegen.sh (about 50 GB of weights)"
 

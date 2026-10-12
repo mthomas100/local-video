@@ -12,7 +12,7 @@ quality mode): put `[still]` on the character's shots, so an image model draws e
 frame from the same sentence and the video model animates it; that kept one face, paint and
 costume across three compositions. One reference image for every shot imposes its own framing. So a
 character is a file with that sentence, the seed the character was born under, the film
-they came from, and a reference frame for the human to recognise them.
+they came from, and a reference frame to recognise them by.
 
 Store: `~/repos/local-video/stories/characters/<slug>.md`
 
@@ -37,7 +37,7 @@ notes: freckles disappear at 480p in wide shots; keep her medium or close
   traits ("a tall man with a grey beard and a black coat").
 - **Reuse**: paste the sentence verbatim at first mention in every scene; keep the same
   seed as the character's film when identity matters more than novelty. Do not add new
-  traits mid-film. If the human says "she looks different", the fix is more specific
+  traits mid-film. If someone says "she looks different", the fix is more specific
   traits, not a longer list.
 - **Voice and manner** (2026-09-27): give every speaking character a `voice:` (timbre and pitch, pace, accent, how
   they talk) and a `manner:` (how they hold themselves, a habit under stress). Scene lines and a TTS voice draw on

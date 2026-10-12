@@ -4,7 +4,7 @@ Written while auditing the `nyc-2000-slavic-neon` run live; the findings went in
 
 | tool | use |
 |---|---|
-| `run-metrics.py [session.jsonl]` | after (or during) a run: span, replies, output and thinking volume, compactions and restart sizes, full re-reads with their request time, output-cap stops, failed or blocked tool calls, render results. Default: the newest local-video session. This is the comparison against the baseline in the iteration-3 plan (not published). |
+| `run-metrics.py [session.jsonl]` | after (or during) a run: span, replies, output and thinking volume, compactions and restart sizes, full re-reads with their request time, output-cap stops, failed or blocked tool calls, render results. Default: the newest local-video session. Compare runs with it. |
 | `watch-pi.sh [max-seconds]` | blocks until a compaction, a bad stop, a render/review result or a user message appears in the live session, prints it and exits; `MODE=next-assistant` also exits on any model reply. Run it with `run_in_background` from Claude Code and restart it after each event. |
 | `last-replies.py [n] [session.jsonl]` | the text and tool calls of the director's last n replies: its interview question, verdicts, redo plan, final report. |
 | `sample-mem.sh <out.csv> [max-seconds]` | 5 s samples of phase (render, llm, idle), memory and GPU load. `nohup … &` at the start, kill at the end. |

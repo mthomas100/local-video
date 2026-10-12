@@ -184,8 +184,8 @@ that clip (on 2026-09-26 a redo made the film's best close-up worse and it staye
 The film path and length; one line per clip with your asked/shows verdict, the take number, and the
 pre-check verdict as printed; for every dialogue shot its `sync N:` line as printed (and any accepted exception);
 what was redone and why; what still misses; what you could not check
-(audio beyond the transcript and the sync lines, anything the six frames skip); the measured render time. Add one line
-to `stories/projects/IDEAS.md` marked made, and commit. If the user asked for a sound when done,
+(audio beyond the transcript and the sync lines, anything the six frames skip); the measured render time. Optionally add one line,
+marked made, to the local ideas list `stories/projects/IDEAS.md` (git-ignored), and commit the project file. If the user asked for a sound when done,
 `afplay /System/Library/Sounds/Glass.aiff`.
 
 ## Render times (M5 Max, fast mode, measured)

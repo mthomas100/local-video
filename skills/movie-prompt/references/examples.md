@@ -39,7 +39,7 @@ grassy hill with downtown skyscrapers behind".
 - Scene text that implied the shop → played outdoors. Fix: open with "Inside the dark
   pawnshop at night,".
 
-## The user's fashion prompts (long, tag-heavy) still worked as single showpiece clips
+## Long, tag-heavy fashion prompts still worked as single showpiece clips
 because they are one location, one figure, one mood, and the model tolerates ~300 words for
 a 15 s clip. The negative-prompt blocks were dropped (no input for them) and "vertical 9:16"
 was set with `--portrait` rather than text.

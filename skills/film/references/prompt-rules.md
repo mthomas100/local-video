@@ -99,9 +99,9 @@ when told "no text". The still is the opening frame, so the line's first sentenc
 one; a clip may still wander from it (line 13's grin became a man stepping back into the street).
 A redo with a new `[seed=N]` draws a new still (`still-N.key`); `redo.sh` keeps the old one with its take.
 
-## The user's reference photos of places: `[place=<image>]` (2026-09-27)
+## Reference photos of places: `[place=<image>]` (2026-09-27)
 
-The human gave five photos of liminal spaces (a hotel corridor, a tiled pool corridor, the backrooms, a cloud-painted
+The test used five reference photos of liminal spaces (a hotel corridor, a tiled pool corridor, the backrooms, a cloud-painted
 room, a dark mall escalator), 320-854 px tall. Measured:
 - Qwen-Image-2.1 image-to-image never adds the asked people to the photo, at any strength from 0.15 to 0.75; at 0.6-0.75
   it redraws the room crisply and keeps it exactly. That is the clean-up `bin/still --place` does (strength 0.7).
@@ -163,7 +163,7 @@ the sentence started with the light rather than the room, so lead with the place
   about 2 words a second, nothing else for the mouth. The pre-check prints a `lipsync:` line per dialogue shot and
   flags `lipsync:off`; the stitch shifted a clip's audio when its mouth matched the voice at an offset (scene 8 of
   halloween-clowns-sf-portrait: -0.09 to 0.54 after a 417 ms shift).
-  **DISPUTED 2026-09-27 12:14:** the human watched liminal-clowns, made with this rule, and found many dialogue shots
+  **DISPUTED 2026-09-27 12:14:** watching liminal-clowns, made with this rule, showed many dialogue shots
   out of sync, while this meter passed 9 of 10. The meter was never calibrated: on planted offsets its "in sync" rule
   passes 400 ms. So the rule above is a prompt habit, not proof of sync. The stitch shift is off by default
   (`LIPSYNC_NUDGE=1`). Open work, with root-cause candidates and fixes (audio-first `a2v`, a sync gate): `docs/dialogue-sync.md`.
@@ -175,7 +175,7 @@ the sentence started with the light rather than the room, so lead with the place
   - Current rules: `rig/film-director.md` DIALOGUE. The shot menu: `dialogue-shots.md`.
   `precheck.py` transcribes each clip (Parakeet v3) when the render tools run it, so the
   review can compare what was said with what was asked.
-- Performance (2026-09-27, *to test*): the human found the liminal-clowns delivery flat or awkward. All ten
+- Performance (2026-09-27, *to test*): the liminal-clowns delivery came across flat or awkward. All ten
   lines had one soft voice word and no other direction, and the bible said "uncanny stillness". Direct every line: a
   performance note in the plan, face and body cues before the speech verb, the voice after it, pauses as beats
   (`performance.md`). One definition of a spoken line for every parser: `rig/dialogue.py`.

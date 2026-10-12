@@ -1,8 +1,7 @@
 # Architecture: how a brief becomes a film
 
-This is the cleaned design write-up of the rig. The file-by-file map is [`APPARATUS.md`](../APPARATUS.md); the
-dialogue-sync work has its own page, [`dialogue-sync.md`](dialogue-sync.md); what each film taught is in
-[`iterations.md`](iterations.md).
+This is the design write-up of the rig. The dialogue-sync work has its own page,
+[`dialogue-sync.md`](dialogue-sync.md); the director loop is described in [`rig/README.md`](../rig/README.md).
 
 ## The constraint everything is built around
 
@@ -13,11 +12,11 @@ One M5 Max with 128 GB of unified memory runs every model, and the models cannot
   minutes (2026-09-23). An idle 90 GB DeepSeek server beside a night of renders cost 8 GB of swap and stretched 720p
   scenes from about 9 to 16-18 minutes.
 - **Qwen 27B resident and idle** beside a 480p render cost the render nothing (158.5 s vs 154.4 s), but answering
-  mid-render it ran at about 2.5 tok/s instead of 30 (`rig/MEASUREMENTS.md`, E2).
+  mid-render it ran at about 2.5 tok/s instead of 30 (measured 2026-09-23).
 
 So the rig alternates. The director model writes; a tool unloads it, takes the Mac's GPU hold and renders; the model
 reloads on its next request. ds4's disk KV checkpoints make the reload a suffix prefill: the measured wake cost was
-about 13 s on a 30k-token context (E1), against 30-60 minutes of rendering in between.
+about 13 s on a 30k-token context (2026-09-23), against 30-60 minutes of rendering in between.
 
 ## Pipeline
 
@@ -116,3 +115,16 @@ until wired memory settles".
 | delivery meter (KPIs only) | audeering wav2vec2 MSP-dim, parselmouth | CPU |
 
 The Metal working-set budget on this machine is about 107.5 GiB, so memory is not what limits sharing; compute is.
+
+## Lessons from the films
+
+Each film was a test of the rig, judged with numbers: an answer key written from the frames before the director's
+own verdicts were read, the sync meter, the drift check and the run's timings. Three lessons recurred:
+
+- **Measure the instrument before trusting it.** The first lip-sync meter, the 10% face floor and the per-shot
+  "in sync" counts were each wrong in a way only a planted control or a whole-film check could show.
+- **The local model directs; the harness makes it safe.** Every failure that cost real time (a stray server beside a
+  render, image re-reads, a director that kept a miss) was fixed in the tools and the prompt, not by watching.
+- **Write so that nothing is left to the video model.** The three films made from a full screenplay that applied the
+  measured speaking-shot rules (every shot's place, people, framing, the exact line, the face cue, the delivery)
+  passed 28 of 28 lines on the first take; Warm, planned shot by shot, passed 10 of 13.

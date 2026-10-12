@@ -75,7 +75,8 @@ Fill in whatever the request already said. Ask only what is open:
    pre-check REDO is a redo; redo misses, at most three takes each.
 8. **Report** (`film` step 7): final path and length, one line per shot with its verdict,
    take and pre-check result as printed, what was redone and why, what still misses, what
-   could not be checked, measured timing. Update `IDEAS.md`, commit.
+   could not be checked, measured timing. Optionally note the logline in the local `IDEAS.md`
+   (git-ignored); commit.
 
 ## 3. Rules that override the dial
 

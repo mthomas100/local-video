@@ -187,7 +187,7 @@ These are estimates from published M5 Max measurements, not yet measured here.
     holds identity across up to 10 reference images, which could later help character plates.
   - The text-prefix KV cache is not implemented yet. It is a future speedup.
 - **Landmark knowledge is untested.** Test Coit Tower and the Painted Ladies first, still-first against
-  text-only, as the handoff says. If Qwen misses, try the Z-Image fallback on the same prompt and seed. Adopt the
+  text-only. If Qwen misses, try the Z-Image fallback on the same prompt and seed. Adopt the
   keyframe step only if it wins.
 - **License.** Qwen Research (non-commercial) License, not Apache.
 
@@ -217,7 +217,7 @@ These are estimates from published M5 Max measurements, not yet measured here.
 ## Measured on this Mac (2026-09-26, iteration 3)
 
 - **Speed:** 3 stills at 704x1104 and 40 steps in one call took 137-157 s (model load included); a single
-  still took 46-48 s. A still at 704x1280 through `bin/still`: see the iteration-3 notes (not published).
+  still took 46-48 s.
 - **Quality:** Coit Tower right in 3 of 3 seeds (the thick fluted column, the ring of arched windows, the
   wooded hill, the bay); the Painted Ladies right in 3 of 3 (the gabled row, the skyline behind); a painted
   clown drawn with one face, paint and costume in three compositions from one sentence. It paints
@@ -230,7 +230,7 @@ These are estimates from published M5 Max measurements, not yet measured here.
 
 **Why a second image model.** Qwen-Image-2.1 draws each still from text alone, so a recurring character got a new face
 in every shot (halloween-clowns-sf-portrait: Marrow about five faces, Tatter four in four shots), and its
-image-to-image never adds people to a reference photo (tested at strengths 0.15-0.75 on the human's hotel corridor).
+image-to-image never adds people to a reference photo (tested at strengths 0.15-0.75 on a hotel-corridor reference photo).
 FLUX.2 klein 4B (Black Forest Labs, Apache-2.0, about 15 GB, `mflux-generate-flux2-edit --model flux2-klein-4b`)
 edits with several reference images at once.
 

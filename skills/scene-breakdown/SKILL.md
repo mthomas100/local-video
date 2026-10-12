@@ -54,7 +54,7 @@ extreme close-up on a detail). The last frame of the film is the image the audie
 write it first, then work backwards.
 
 **Dialogue: direct it like a director** (`~/repos/local-video/skills/film/references/performance.md`, 2026-09-27;
-the human found flat, one-note lines flat or awkward). Give each speaking character an arc in one line. Give
+flat, one-note lines came across flat or awkward). Give each speaking character an arc in one line. Give
 every speaking shot a **performance note** in the beat sheet: the moment before, the want, the playable verb
 (reassure, warn, plead, tease, deflect …), the subtext, the beat (the feeling at the start and at the end), and the
 operative word. Then write a line people would actually say: subtext over statement, contractions, answering the last
@@ -94,5 +94,5 @@ head. `zsh -n` the file; commit (`local-video: <what>`).
 ## 5. Hand off
 
 Show the user the beat sheet (one line per shot: number, location, beat, shot size and move) and
-the render estimate; offer to start `film` now. Add a logline to
-`stories/projects/IDEAS.md`. Do not render from this skill.
+the render estimate; offer to start `film` now. Optionally add a logline to the local ideas list
+`stories/projects/IDEAS.md` (git-ignored). Do not render from this skill.

@@ -20,10 +20,10 @@
 # 0.6): a guide the clip passes through, not an opening still. Both are per-project overrides.
 # LTX-2.5 also cuts within a scene when the text says "cut to", so scenes can hold 2-3 shots.
 #
-# [place=stories/refs/x.png] (2026-09-27): the shot opens on a reference photo of the place (the human's own images):
+# [place=stories/refs/x.png] (2026-09-27): the shot opens on a reference photo of the place:
 # bin/still --place centre-crops it to the frame and redraws it crisply (Qwen image-to-image, strength 0.7, which keeps the
-# room and adds no people), and vidgen animates it; the line says who walks in and what happens. Measured on the human's
-# hotel-corridor photo: the corridor held exactly, and a family of four clowns walked in from the far end.
+# room and adds no people), and vidgen animates it; the line says who walks in and what happens. Measured on a
+# hotel-corridor reference photo: the corridor held exactly, and a family of four clowns walked in from the far end.
 # [cast=a,b] (2026-09-27): the shot's first frame is drawn by FLUX.2 klein 4B from references: the place photo first (if
 # [place] is also given), then the portraits of characters a and b. Portraits come from the project's
 # CAST=( "a|<one-sentence look>" ... ), drawn once per film as $OUT/cast-a.png (bin/still --portrait) and reused by
@@ -151,7 +151,7 @@ for s in "${SCENES[@]}"; do
   # Bible AFTER the scene (2026-09-23 02:20): three drafts showed LTX-2.5 stages whatever the prompt
   # opens with as its first shot. Leading with the bible gave every scene a 2-6 s prologue of the
   # bible's content (both leads posing; a crowd; the Firebird) before the scene began. Trailing
-  # style text, as in the human's fashion prompts, does not get staged.
+  # style text, as in long fashion-style prompts, does not get staged.
   # The dialogue-sync gate (2026-09-27, iteration 5; rig/sync/gate.py, `docs/dialogue-sync.md`): a clip whose line
   # has a spoken line is measured on the CPU right after it renders (rig/sync/syncmeter.py: SyncNet offset and
   # confidence on the speaker's face against the separated voice). Not PASS: the take moves to takes/ and the shot is
@@ -201,7 +201,7 @@ for j in {1..${#SCENES[@]}}; do
   # lip-sync nudge (2026-09-27, rig/audit/lipsync.py nudge): a dialogue clip whose mouth clearly matches its voice at
   # an offset gets its audio shifted by that offset in the stitched film; the rendered clip is not changed.
   line=${SCENES[$j]}; while [[ $line == \[*\]* ]]; do line=${line#*\] }; done
-  # OFF by default since 2026-09-27 12:40: the human found many liminal-clowns dialogue shots out of sync while this
+  # OFF by default since 2026-09-27 12:40: watching liminal-clowns showed many dialogue shots out of sync while this
   # meter passed 9 of 10, and its pass rule calls a planted 400 ms offset "in sync" (`docs/dialogue-sync.md`).
   # A shift from an uncalibrated meter can make sync worse; LIPSYNC_NUDGE=1 re-enables it until the calibrated gate lands.
   nudge=0

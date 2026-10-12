@@ -109,8 +109,8 @@ in sync on the first take.
 
 Read the two panels together: "Warm" had every line in sync per shot and still drifted 2.2 s by its end, which is
 why the drift fix mattered more than any prompt rule. The iteration-9 film is the worst result since the gate
-landed (4 of 8 lines on the first take, 2 never in sync and accepted as exceptions on the owner's instruction); it
-is counted here, but its media is not published.
+landed (4 of 8 lines on the first take, 2 never in sync and accepted as recorded exceptions); it is counted here so
+the worst result is not dropped.
 
 ## 7. What is still open
 

@@ -2,3 +2,6 @@ agent-bigout/
 runs/*/session/
 runs/PAUSE
 runs/queue.pid
+runs/queue.log
+runs/*/meta.txt
+runs/*/notes.md

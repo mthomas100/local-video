@@ -1,5 +1,5 @@
 #!/bin/zsh
-# follow-pi.sh view|history|events — watch the live pi director without touching it (2026-09-27, for the human).
+# follow-pi.sh view|history|events — watch the live pi director without touching it (2026-09-27, for a person watching the run).
 #   view    pi's screen, live: the newest pi tmux session (plant<N> test runs, film<N> films) copied every second, and
 #           the next one when it ends. It is not a tmux client, so keys cannot reach pi. Stop: Ctrl-C.
 #   history a scrollable copy of the newest pi session's whole screen history in less (arrows/PgUp, / to search, q

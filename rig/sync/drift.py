@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """drift.py — film-level A/V drift check of a stitched film (2026-10-03, iteration 6).
 
-Why: the human sees dialogue in sync at the start of a film and drifting later. Per-shot sync meters can't see that,
+Why: a viewer sees dialogue in sync at the start of a film and drifting later. Per-shot sync meters can't see that,
 because they cut each window with `-ss`, which re-anchors audio and video at the window's start. Players don't:
 QuickTime, iOS and the AVFoundation export play AAC samples back to back and ignore timestamp gaps. Measured on Warm
 (2026-09-28): each of its 24 joins left a ~90 ms gap in the audio timestamps, so the contiguous audio is 2.16 s

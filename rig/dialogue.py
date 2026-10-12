@@ -54,7 +54,7 @@ def has_line(text: str) -> bool:
 
 # ---------- the flat-direction lint (2026-09-27, iteration 5; `docs/dialogue-sync.md`) ----------
 # liminal-clowns' ten lines were each directed with one soft voice word ("in a low voice") and nothing else, and the
-# bible froze everyone ("uncanny stillness"); the human heard the delivery as flat or awkward. The render
+# bible froze everyone ("uncanny stillness"); viewers heard the delivery as flat or awkward. The render
 # tools refuse a project whose spoken lines are directed that way, so the director redirects them before rendering.
 _CUE = re.compile(rf"\b({VERBS})\b([^'‘\"“]{{0,{MAX_CUE}}})(?<=[\s:,])['‘]")
 _FLAT_CUE = re.compile(r"^[\s,]*(?:(?:in|with)\s+an?\s+)?(?:[\w-]+,?\s+){0,3}voice[\s,:]*$|^[\s,:]*$", re.I)

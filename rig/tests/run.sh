@@ -6,8 +6,8 @@
 #   render swap   REAL render of stories/projects/00-rig-smoke.txt (2 x 5 s, 480p, ~2 min) in the
 #                 llama-swap lifecycle: load a model first (any pi -p on local/vision-500k), the tool must
 #                 unload it, render, report with a contact sheet.
-#   render ds4    the same with an engine started by the human's control panel: `cd ~/repos/ds4 &&
-#                 ./model vision --yes` first; the tool must `model stop`, render, `model vision`.
+#   render ds4    the same with an engine started outside llama-swap by a `model` launcher
+#                 (`model vision --yes`) first; the tool must `model stop`, render, `model vision`.
 #   rpc [model]   REAL headless pi (--mode rpc) on local/vision-500k by default: /film status, /film <brief>
 #                 (the model answers as the director), /film off. Loads the model; unload it afterwards.
 #   loop [model]  THE FULL LOOP from a normal headless pi session (extension discovery on, persisted session,

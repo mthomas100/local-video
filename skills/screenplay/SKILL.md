@@ -14,7 +14,7 @@ are deliberately from other films. Never reuse them; find this film's own.
 A reply has room for 16,384 tokens, thinking included. Planning the whole film in your head runs out of room and
 writes nothing; this was measured on two models. So think on paper:
 
-1. **Notes first.** Write `stories/screenplays/<slug>-notes.md` with:
+1. **Notes first.** Write `stories/screenplays/<slug>-notes.md` (a local working file, git-ignored) with:
    - the premise;
    - the game, in one sentence: the contrast or pressure that repeats and escalates (for a drama, the want);
    - the shape: seconds / 8 = shots, plus the genre's spine;

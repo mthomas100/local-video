@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """lipsync.py — how well a clip's mouth movement follows its own speech (2026-09-27). CPU only.
 
-STATUS 2026-09-27 12:40 — UNCALIBRATED, DISPUTED. It reported 9 of 10 liminal-clowns dialogue shots in sync; the human
-watched the film and found many out of sync. On planted controls (rig/sync/make_controls.py, shot 3) its best lag
+STATUS 2026-09-27 12:40 — UNCALIBRATED, DISPUTED. It reported 9 of 10 liminal-clowns dialogue shots in sync; watching
+the film showed many out of sync. On planted controls (rig/sync/make_controls.py, shot 3) its best lag
 recovers shifts within a frame, but its "in sync" rule (corr0 >= 0.4) passes a 400 ms offset. Replace or calibrate it
 per `docs/dialogue-sync.md`; the stitch nudge below is off unless LIPSYNC_NUDGE=1.
 
-The human saw dialogue whose mouth movement did not match the words. This meter measures it per clip:
+Viewers saw dialogue whose mouth movement did not match the words. This meter measures it per clip:
   mouth   the largest face's inner-lip opening per frame (macOS Vision landmarks, bin/mouth.swift)
   voice   the speech-band loudness of the clip's audio (200-3500 Hz RMS), one value per video frame
   corr0   Pearson correlation of mouth and voice at zero lag (lip sync: higher is better; a talking head in sync is

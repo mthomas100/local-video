@@ -7,7 +7,7 @@ This bench replays the review step offline, without rendering: the same clips, t
 the same model through llama-swap. It scores each review design against the answer key
 (rig/bench/review-answer-key-halloween-clowns-sf.json) so the rig adopts the design that sees best.
 
-Designs (the iteration-3 plan (not published)):
+Designs:
   V0  the run's design: contact sheets of up to 6 rows x 4 frames scaled to 1400 px, the asked rows cut at 260
       characters, in the run's three review calls (1-3; 4-16; the redos of 2 and 12).
   V1  bigger frames: one image per clip, a 2x2 grid of its 4 frames, the full asked line.

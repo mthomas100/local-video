@@ -330,8 +330,8 @@ def add_lipsync(r: dict, mp4: Path) -> None:
     """Lip sync of a dialogue scene (2026-09-27, rig/audit/lipsync.py: the largest face's mouth opening against the
     speech-band loudness, CPU only). Soft flags: lipsync:off when the mouth does not follow the voice (corr < 0.25 at
     zero lag; in-sync shots of the last three films measured 0.4-0.8), lipsync:face-hidden when the speaker's face is
-    visible in under 40% of the frames. The human saw mouths that did not match the words.
-    STATUS 2026-09-27 12:40: uncalibrated. It passed shots the human saw out of sync; see `docs/dialogue-sync.md`."""
+    visible in under 40% of the frames. Viewers saw mouths that did not match the words.
+    STATUS 2026-09-27 12:40: uncalibrated. It passed shots that a viewer saw out of sync; see `docs/dialogue-sync.md`."""
     try:
         import importlib.util
         spec = importlib.util.spec_from_file_location("lipsync", LIPSYNC)
